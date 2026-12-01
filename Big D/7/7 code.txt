@@ -1,0 +1,6 @@
+// add data 
+
+
+read/search by putting the querry - "Course":"BTech CSE" or any thing
+
+other than that, it is common sense. jus update / delete by hovering the cursor around the data entry.

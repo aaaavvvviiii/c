@@ -1,0 +1,9 @@
+// Database: students, names
+
+// to find - course - btech cse
+
+// query -
+
+"Course":"BTech CSE"
+
+thats it.

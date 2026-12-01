@@ -1,0 +1,29 @@
+// Go to aggregation tab,
+// add stages one by one
+
+1. Select $group
+Code- 
+{
+  "_id": "$Course",
+  "totalStudents": {
+    "$sum": 1
+  }
+}
+
+2. Select $count
+Code-
+{
+"totalStudents"
+}
+
+3. Select $sort
+Code-
+{
+  "Name": 1
+}
+
+4. Select $match
+Code-
+{
+  "Course": "MBBS"
+}

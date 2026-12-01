@@ -1,0 +1,38 @@
+
+//ADD data >> Insert Document >> select EJSON >> Paste the below Json File
+
+
+
+
+
+[
+  {
+    "Name": "avians",
+    "Course": "BTech CSE",
+    "Enrollment": "A70405223yyy"
+  },
+  {
+    "Name": "aviation",
+    "Course": "MBBS",
+    "Enrollment": "A70405223zzz"
+  },
+  {
+    "Name": "Ares",
+    "Course": "BTech CSE",
+    "Enrollment": "A70405223xxx"
+  },
+  {
+    "Name": "Apollo",
+    "Course": "BPharma",
+    "Enrollment": "A70405223xxx"
+  } , {
+    "Name": "Acrux",
+    "Course": "BTech CSE",
+    "Enrollment": "A70405223xxx"
+  }  ,
+{
+    "Name": "Accord",
+    "Course": "BTech CSE",
+    "Enrollment": "A70405223xxx"
+  }
+]
