@@ -1,0 +1,50 @@
+//7
+
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.manifold import TSNE
+from sklearn.feature_extraction.text import TfidfVectorizer
+from matplotlib.colors import Normalize
+
+data = [
+    ("the movie was great and the acting was wonderful", "positive"),
+    ("i loved this film, a brilliant story", "positive"),
+    ("an amazing and enjoyable movie", "positive"),
+    ("fantastic direction and a great cast", "positive"),
+    ("the movie was terrible and boring", "negative"),
+    ("i hated this film, a awful story", "negative"),
+    ("a dull and disappointing movie", "negative"),
+    ("poor direction and a weak cast", "negative"),
+    ("the team won the football match", "sports"),
+    ("the player scored a goal in the final", "sports"),
+    ("the cricket match ended in a draw", "sports"),
+    ("the coach praised the team after the game", "sports")
+]
+
+texts = [x[0] for x in data]
+labels = [x[1] for x in data]
+
+X = TfidfVectorizer(stop_words='english').fit_transform(texts).toarray()
+print("TF-IDF shape:", X.shape)
+
+X_2d = TSNE(n_components=2, perplexity=5, random_state=42, init='random').fit_transform(X)
+print("t-SNE output shape:", X_2d.shape)
+
+class_values = [{'positive':0, 'negative':1, 'sports':2}[l] for l in labels]
+
+fig, ax = plt.subplots(figsize=(8,6))
+sc = ax.scatter(X_2d[:,0], X_2d[:,1], c=class_values,
+                cmap='viridis', norm=Normalize(0,2),
+                s=80, edgecolors='black')
+
+for i in range(len(texts)):
+    ax.annotate(str(i+1), (X_2d[i,0], X_2d[i,1]), fontsize=9)
+
+cbar = fig.colorbar(sc, ax=ax, location='left', ticks=[0,1,2])
+cbar.set_label('Class')
+cbar.set_ticklabels(['Positive', 'Negative', 'Sports'])
+
+ax.set_title("t-SNE Visualization of Text Data")
+ax.set_xlabel("t-SNE Dimension 1")
+ax.set_ylabel("t-SNE Dimension 2")
+plt.show()

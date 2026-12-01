@@ -1,0 +1,26 @@
+// 8
+
+import nltk
+from nltk.tokenize import word_tokenize
+from nltk import bigrams
+from collections import defaultdict, Counter
+
+nltk.download('punkt_tab')
+
+corpus = """Natural language processing is fun.
+Natural language understanding is important.
+Language processing helps computers learn."""
+
+tokens = [w for w in word_tokenize(corpus.lower()) if w.isalpha()]
+
+model = defaultdict(Counter)
+for w1, w2 in bigrams(tokens):
+    model[w1][w2] += 1
+
+def predict(word, n=2):
+    total = sum(model[word].values())
+    probs = {w:c/total for w,c in model[word].items()}
+    return sorted(probs, key=probs.get, reverse=True)[:n]
+
+for w in ['natural', 'language']:
+    print(f"Predictions for '{w}':", predict(w))

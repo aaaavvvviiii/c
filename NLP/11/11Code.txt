@@ -1,0 +1,48 @@
+//11
+
+import re
+import numpy as np
+
+def preprocess(text):
+    return re.sub(r'[^a-z\s]', ' ', text.lower()).split()
+
+def create_matrix(words, window=2):
+    vocab = list(set(words))
+    word_to_id = {w:i for i,w in enumerate(vocab)}
+    matrix = np.zeros((len(vocab), len(vocab)))
+
+    for i, w in enumerate(words):
+        for j in range(max(0,i-window), min(len(words),i+window+1)):
+            if i != j:
+                matrix[word_to_id[w], word_to_id[words[j]]] += 1
+
+    return matrix, word_to_id
+
+def train_glove(matrix, size=50, lr=0.01, epochs=100):
+    n = len(matrix)
+    vectors = np.random.uniform(-0.1,0.1,(n,size))
+    bias = np.zeros(n)
+
+    for _ in range(epochs):
+        for i in range(n):
+            for j in range(n):
+                if matrix[i,j] > 0:
+                    error = np.dot(vectors[i],vectors[j]) + bias[i] + bias[j] - np.log(matrix[i,j]+1)
+                    grad = error * vectors[j]
+                    vectors[i] -= lr * grad
+                    vectors[j] -= lr * grad
+
+    return vectors
+
+text = """Natural language processing is a subfield of linguistics, computer science, and artificial
+intelligence concerned with the interactions between computers and human language,
+in particular how to program computers to process and analyze large amounts
+of natural language data."""
+
+words = preprocess(text)
+matrix, word_to_id = create_matrix(words)
+vectors = train_glove(matrix)
+
+id_to_word = {v:k for k,v in word_to_id.items()}
+for i in range(min(5,len(vectors))):
+    print(f"{id_to_word[i]}: {vectors[i]}")
